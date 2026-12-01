@@ -121,7 +121,7 @@ export const InteractivePreviewWidget: React.FC<InteractivePreviewWidgetProps> =
         </div>
 
         <div
-          className="rounded-lg p-3.5 text-[13px] font-mono border space-y-1.5 overflow-x-auto"
+          className="rounded-lg p-3.5 text-[13px] font-medium tabular-nums border space-y-1.5 overflow-x-auto"
           style={{
             borderColor: borderCol,
             backgroundColor: isLight ? "rgba(9,9,11,0.03)" : "rgba(0,0,0,0.35)",

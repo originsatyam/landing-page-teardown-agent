@@ -117,7 +117,7 @@ export const TeardownStudio: React.FC<{ initialTeardown?: TeardownResult | null 
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch("/api/preview/linear-3wizl");
+      const res = await fetch("/api/preview/linear-4wbqp");
       const data = await res.json();
       if (!res.ok) {
         setError(data?.message || "Could not load sample teardown.");
@@ -292,7 +292,7 @@ export const TeardownStudio: React.FC<{ initialTeardown?: TeardownResult | null 
                   onChange={(e) => setJsonInput(e.target.value)}
                   rows={5}
                   placeholder='{"slug":"acme-123","company_name":"Acme","original_screenshot_url":"...","flaws":[...],"brand_tokens":{...},"redesigned_hero":{...}}'
-                  className="w-full rounded-lg border border-zinc-800 bg-zinc-950 p-3.5 text-[13px] font-mono text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:ring-1 focus:ring-zinc-600"
+                  className="w-full rounded-lg border border-zinc-800 bg-zinc-950 p-3.5 text-[13px] font-normal text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:ring-1 focus:ring-zinc-600"
                 />
                 <Button
                   type="button"
@@ -402,8 +402,8 @@ export const TeardownStudio: React.FC<{ initialTeardown?: TeardownResult | null 
                         className="w-3 h-3 rounded-sm border border-white/15"
                         style={{ backgroundColor: tok.hex }}
                       />
-                      <span className="text-zinc-400">{tok.label}</span>
-                      <span className="font-mono text-zinc-200">{tok.hex}</span>
+                      <span className="text-zinc-400 font-normal">{tok.label}</span>
+                      <span className="font-medium tabular-nums text-zinc-200">{tok.hex}</span>
                     </div>
                   ))}
                   <Badge variant="secondary" className="text-[13px] py-1.5 px-2.5">
@@ -473,13 +473,21 @@ export const TeardownStudio: React.FC<{ initialTeardown?: TeardownResult | null 
                           key={`${flaw.title}-${index}`}
                           className="rounded-lg border border-zinc-800 bg-zinc-950/70 p-4 space-y-1.5"
                         >
-                          <div className="flex items-center gap-2">
+                          <div className="flex flex-wrap items-center gap-2">
                             <span className="w-6 h-6 rounded-full bg-red-500/20 text-red-400 border border-red-500/40 text-[13px] font-semibold inline-flex items-center justify-center shrink-0">
                               {index + 1}
                             </span>
                             <h3 className="text-[14px] font-semibold text-zinc-100">
                               {flaw.title}
                             </h3>
+                            {flaw.psychology_principle && (
+                              <Badge
+                                variant="secondary"
+                                className="text-[13px] font-medium bg-zinc-900 text-zinc-300 border border-zinc-800"
+                              >
+                                {flaw.psychology_principle}
+                              </Badge>
+                            )}
                           </div>
                           <p className="text-[13px] text-zinc-400 leading-relaxed pl-8">
                             {flaw.why_it_hurts_conversion}

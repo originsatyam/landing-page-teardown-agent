@@ -1,4 +1,6 @@
 export interface TeardownFlaw {
+  pillar?: string;
+  psychology_principle?: string;
   title: string;
   why_it_hurts_conversion: string;
   fix_summary: string;

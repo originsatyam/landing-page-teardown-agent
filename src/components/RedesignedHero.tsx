@@ -40,7 +40,7 @@ export const RedesignedHero: React.FC<RedesignedHeroProps> = ({
         backgroundColor: background,
         color: headingColor,
         borderColor: borderCol,
-        fontFamily: `"${brandTokens.font_family || "Inter"}", -apple-system, BlinkMacSystemFont, sans-serif`,
+        fontFamily: '"Inter", -apple-system, BlinkMacSystemFont, sans-serif',
       }}
     >
       {standalone && (
