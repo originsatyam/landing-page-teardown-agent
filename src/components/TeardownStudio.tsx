@@ -117,7 +117,7 @@ export const TeardownStudio: React.FC<{ initialTeardown?: TeardownResult | null 
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch("/api/preview/linear-4wbqp");
+      const res = await fetch("/api/preview/linear-57z6k");
       const data = await res.json();
       if (!res.ok) {
         setError(data?.message || "Could not load sample teardown.");
@@ -187,18 +187,18 @@ export const TeardownStudio: React.FC<{ initialTeardown?: TeardownResult | null 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         <header className="flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center">
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="w-9 h-9 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center">
                 <Layers className="w-4 h-4 text-zinc-100" />
               </div>
-              <h1 className="text-xl font-semibold text-zinc-100">
+              <h1 className="text-2xl font-bold text-zinc-100">
                 Landing Page Teardown Studio
               </h1>
-              <Badge variant="secondary" className="text-[13px]">
+              <Badge variant="secondary" className="text-[14px] font-medium">
                 n8n + Firecrawl
               </Badge>
             </div>
-            <p className="text-[14px] text-zinc-400">
+            <p className="text-[15px] font-normal text-zinc-400">
               Audit above-the-fold conversion leaks and generate a brand-matched shadcn/ui Hero
               redesign ready for cold DMs.
             </p>
@@ -209,7 +209,7 @@ export const TeardownStudio: React.FC<{ initialTeardown?: TeardownResult | null 
             variant="outline"
             onClick={handleLoadSample}
             disabled={loading}
-            className="min-h-[44px] px-4 text-[13px] border-zinc-800 bg-zinc-900 hover:bg-zinc-800 text-zinc-100 cursor-pointer"
+            className="min-h-[44px] px-4 text-[14px] font-medium border-zinc-800 bg-zinc-900 hover:bg-zinc-800 text-zinc-100 cursor-pointer"
           >
             <Sparkles className="w-4 h-4 mr-2" />
             Load Saved Linear Sample
@@ -223,18 +223,18 @@ export const TeardownStudio: React.FC<{ initialTeardown?: TeardownResult | null 
                 <TabsList className="bg-zinc-950 border border-zinc-800 h-auto p-1">
                   <TabsTrigger
                     value="url"
-                    className="min-h-[40px] px-4 text-[13px] cursor-pointer"
+                    className="min-h-[40px] px-4 text-[14px] font-medium cursor-pointer"
                   >
                     Generate from URL
                   </TabsTrigger>
                   <TabsTrigger
                     value="json"
-                    className="min-h-[40px] px-4 text-[13px] cursor-pointer"
+                    className="min-h-[40px] px-4 text-[14px] font-medium cursor-pointer"
                   >
                     Paste n8n JSON
                   </TabsTrigger>
                 </TabsList>
-                <span className="text-[13px] text-zinc-400">
+                <span className="text-[14px] font-normal text-zinc-400">
                   Live webhook backed by Firecrawl + Gateway LLM
                 </span>
               </div>
@@ -251,7 +251,7 @@ export const TeardownStudio: React.FC<{ initialTeardown?: TeardownResult | null 
                       onChange={(e) => setTargetUrl(e.target.value)}
                       placeholder="https://startup.com"
                       aria-label="Target startup URL"
-                      className="min-h-[44px] bg-zinc-950 border-zinc-800 text-[14px] text-zinc-100 placeholder:text-zinc-500"
+                      className="min-h-[44px] bg-zinc-950 border-zinc-800 text-[15px] font-normal text-zinc-100 placeholder:text-zinc-500"
                     />
                   </div>
                   <div className="md:col-span-3">
@@ -261,14 +261,14 @@ export const TeardownStudio: React.FC<{ initialTeardown?: TeardownResult | null 
                       onChange={(e) => setCompanyName(e.target.value)}
                       placeholder="Company name (optional)"
                       aria-label="Company name"
-                      className="min-h-[44px] bg-zinc-950 border-zinc-800 text-[14px] text-zinc-100 placeholder:text-zinc-500"
+                      className="min-h-[44px] bg-zinc-950 border-zinc-800 text-[15px] font-normal text-zinc-100 placeholder:text-zinc-500"
                     />
                   </div>
                   <div className="md:col-span-3">
                     <Button
                       type="submit"
                       disabled={loading}
-                      className="w-full min-h-[44px] text-[14px] font-medium bg-zinc-100 text-zinc-950 hover:bg-zinc-200 cursor-pointer"
+                      className="w-full min-h-[44px] text-[15px] font-semibold bg-zinc-100 text-zinc-950 hover:bg-zinc-200 cursor-pointer"
                     >
                       {loading ? (
                         <>
@@ -292,12 +292,12 @@ export const TeardownStudio: React.FC<{ initialTeardown?: TeardownResult | null 
                   onChange={(e) => setJsonInput(e.target.value)}
                   rows={5}
                   placeholder='{"slug":"acme-123","company_name":"Acme","original_screenshot_url":"...","flaws":[...],"brand_tokens":{...},"redesigned_hero":{...}}'
-                  className="w-full rounded-lg border border-zinc-800 bg-zinc-950 p-3.5 text-[13px] font-normal text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:ring-1 focus:ring-zinc-600"
+                  className="w-full rounded-lg border border-zinc-800 bg-zinc-950 p-3.5 text-[14px] font-normal text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:ring-1 focus:ring-zinc-600"
                 />
                 <Button
                   type="button"
                   onClick={handleLoadJson}
-                  className="min-h-[44px] px-5 text-[14px] bg-zinc-100 text-zinc-950 hover:bg-zinc-200 cursor-pointer"
+                  className="min-h-[44px] px-5 text-[15px] font-semibold bg-zinc-100 text-zinc-950 hover:bg-zinc-200 cursor-pointer"
                 >
                   Render Comparison from JSON
                 </Button>
@@ -307,8 +307,8 @@ export const TeardownStudio: React.FC<{ initialTeardown?: TeardownResult | null 
             {error && (
               <Alert variant="destructive" className="mt-4 bg-red-950/40 border-red-900/70">
                 <AlertCircle className="h-4 w-4" />
-                <AlertTitle className="text-[14px]">Teardown Error</AlertTitle>
-                <AlertDescription className="text-[13px]">{error}</AlertDescription>
+                <AlertTitle className="text-[15px] font-semibold">Teardown Error</AlertTitle>
+                <AlertDescription className="text-[14px] font-normal">{error}</AlertDescription>
               </Alert>
             )}
           </CardContent>
@@ -318,11 +318,11 @@ export const TeardownStudio: React.FC<{ initialTeardown?: TeardownResult | null 
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="text-[14px] font-medium text-zinc-300">
+                <span className="text-[16px] font-semibold text-zinc-200">
                   Comparison Ready: {teardown.company_name}
                 </span>
                 {exportStatus && (
-                  <Badge variant="outline" className="text-[13px] border-zinc-700 text-zinc-300">
+                  <Badge variant="outline" className="text-[14px] font-medium border-zinc-700 text-zinc-300">
                     {exportStatus}
                   </Badge>
                 )}
@@ -333,7 +333,7 @@ export const TeardownStudio: React.FC<{ initialTeardown?: TeardownResult | null 
                   type="button"
                   variant="outline"
                   onClick={handleCopyPng}
-                  className="min-h-[44px] px-4 text-[13px] border-zinc-800 bg-zinc-900 hover:bg-zinc-800 cursor-pointer"
+                  className="min-h-[44px] px-4 text-[14px] font-medium border-zinc-800 bg-zinc-900 hover:bg-zinc-800 cursor-pointer"
                 >
                   <Copy className="w-4 h-4 mr-2" />
                   Copy PNG
@@ -341,7 +341,7 @@ export const TeardownStudio: React.FC<{ initialTeardown?: TeardownResult | null 
                 <Button
                   type="button"
                   onClick={handleExportPng}
-                  className="min-h-[44px] px-4 text-[13px] bg-zinc-100 text-zinc-950 hover:bg-zinc-200 cursor-pointer"
+                  className="min-h-[44px] px-4 text-[14px] font-semibold bg-zinc-100 text-zinc-950 hover:bg-zinc-200 cursor-pointer"
                 >
                   <Download className="w-4 h-4 mr-2" />
                   Export PNG
@@ -350,7 +350,7 @@ export const TeardownStudio: React.FC<{ initialTeardown?: TeardownResult | null 
                   type="button"
                   variant="outline"
                   onClick={handleCopyPreviewLink}
-                  className="min-h-[44px] px-4 text-[13px] border-zinc-800 bg-zinc-900 hover:bg-zinc-800 cursor-pointer"
+                  className="min-h-[44px] px-4 text-[14px] font-medium border-zinc-800 bg-zinc-900 hover:bg-zinc-800 cursor-pointer"
                 >
                   {copiedLink ? (
                     <Check className="w-4 h-4 mr-2 text-emerald-400" />
@@ -363,7 +363,7 @@ export const TeardownStudio: React.FC<{ initialTeardown?: TeardownResult | null 
                   href={`/preview/${teardown.slug}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-md border border-zinc-800 bg-zinc-900 hover:bg-zinc-800 text-[13px] font-medium text-zinc-100"
+                  className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-md border border-zinc-800 bg-zinc-900 hover:bg-zinc-800 text-[14px] font-medium text-zinc-100"
                 >
                   <ExternalLink className="w-4 h-4 mr-2" />
                   Open Live Demo
@@ -377,12 +377,12 @@ export const TeardownStudio: React.FC<{ initialTeardown?: TeardownResult | null 
             >
               <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-zinc-800">
                 <div>
-                  <div className="text-[13px] font-medium text-zinc-400">
+                  <div className="text-[14px] font-medium text-zinc-400">
                     Conversion Teardown &amp; Hero Concept
                   </div>
-                  <div className="text-lg font-semibold text-zinc-100 mt-0.5">
+                  <div className="text-xl font-bold text-zinc-100 mt-0.5">
                     {teardown.company_name}{" "}
-                    <span className="text-[14px] font-normal text-zinc-500">
+                    <span className="text-[15px] font-normal text-zinc-400">
                       ({teardown.target_url})
                     </span>
                   </div>
@@ -396,7 +396,7 @@ export const TeardownStudio: React.FC<{ initialTeardown?: TeardownResult | null 
                   ].map((tok) => (
                     <div
                       key={tok.label}
-                      className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-md border border-zinc-800 bg-zinc-900 text-[13px]"
+                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-zinc-800 bg-zinc-900 text-[14px]"
                     >
                       <span
                         className="w-3 h-3 rounded-sm border border-white/15"
@@ -406,7 +406,7 @@ export const TeardownStudio: React.FC<{ initialTeardown?: TeardownResult | null 
                       <span className="font-medium tabular-nums text-zinc-200">{tok.hex}</span>
                     </div>
                   ))}
-                  <Badge variant="secondary" className="text-[13px] py-1.5 px-2.5">
+                  <Badge variant="secondary" className="text-[14px] font-medium py-1.5 px-3">
                     {teardown.brand_tokens.font_family}
                   </Badge>
                 </div>
@@ -415,13 +415,13 @@ export const TeardownStudio: React.FC<{ initialTeardown?: TeardownResult | null 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
                 <Card className="bg-zinc-900/50 border-zinc-800">
                   <CardHeader className="pb-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <CardTitle className="text-[15px] font-semibold text-zinc-100">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <CardTitle className="text-[17px] font-semibold text-zinc-100">
                         Before — Current Landing Page
                       </CardTitle>
                       <Badge
                         variant="destructive"
-                        className="text-[13px] bg-red-500/15 text-red-400 border border-red-500/30"
+                        className="text-[14px] font-medium bg-red-500/15 text-red-400 border border-red-500/30"
                       >
                         3 Conversion Leaks
                       </Badge>
@@ -437,28 +437,28 @@ export const TeardownStudio: React.FC<{ initialTeardown?: TeardownResult | null 
                           className="w-full h-full object-cover object-top"
                         />
                       ) : (
-                        <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-zinc-500 text-[13px]">
+                        <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-zinc-500 text-[14px]">
                           <ImageIcon className="w-6 h-6" />
                           <span>No screenshot URL provided</span>
                         </div>
                       )}
 
                       <div className="absolute inset-0 pointer-events-none">
-                        <div className="absolute top-[16%] left-[8%] flex items-center gap-1.5 bg-red-600 text-white text-[13px] font-semibold px-2.5 py-1 rounded-full shadow-lg border border-white/20">
+                        <div className="absolute top-[16%] left-[8%] flex items-center gap-1.5 bg-red-600 text-white text-[14px] font-semibold px-3 py-1 rounded-full shadow-lg border border-white/20">
                           <span>1</span>
-                          <span className="max-w-[160px] truncate">
+                          <span className="max-w-[170px] truncate">
                             {teardown.flaws[0]?.title || "Clarity Leak"}
                           </span>
                         </div>
-                        <div className="absolute top-[42%] right-[8%] flex items-center gap-1.5 bg-red-600 text-white text-[13px] font-semibold px-2.5 py-1 rounded-full shadow-lg border border-white/20">
+                        <div className="absolute top-[42%] right-[8%] flex items-center gap-1.5 bg-red-600 text-white text-[14px] font-semibold px-3 py-1 rounded-full shadow-lg border border-white/20">
                           <span>2</span>
-                          <span className="max-w-[160px] truncate">
+                          <span className="max-w-[170px] truncate">
                             {teardown.flaws[1]?.title || "CTA Friction"}
                           </span>
                         </div>
-                        <div className="absolute bottom-[14%] left-[12%] flex items-center gap-1.5 bg-red-600 text-white text-[13px] font-semibold px-2.5 py-1 rounded-full shadow-lg border border-white/20">
+                        <div className="absolute bottom-[14%] left-[12%] flex items-center gap-1.5 bg-red-600 text-white text-[14px] font-semibold px-3 py-1 rounded-full shadow-lg border border-white/20">
                           <span>3</span>
-                          <span className="max-w-[160px] truncate">
+                          <span className="max-w-[170px] truncate">
                             {teardown.flaws[2]?.title || "Proof Missing"}
                           </span>
                         </div>
@@ -471,28 +471,28 @@ export const TeardownStudio: React.FC<{ initialTeardown?: TeardownResult | null 
                       {teardown.flaws.slice(0, 3).map((flaw, index) => (
                         <div
                           key={`${flaw.title}-${index}`}
-                          className="rounded-lg border border-zinc-800 bg-zinc-950/70 p-4 space-y-1.5"
+                          className="rounded-lg border border-zinc-800 bg-zinc-950/70 p-4 space-y-2"
                         >
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="w-6 h-6 rounded-full bg-red-500/20 text-red-400 border border-red-500/40 text-[13px] font-semibold inline-flex items-center justify-center shrink-0">
+                            <span className="w-6 h-6 rounded-full bg-red-500/20 text-red-400 border border-red-500/40 text-[14px] font-semibold inline-flex items-center justify-center shrink-0">
                               {index + 1}
                             </span>
-                            <h3 className="text-[14px] font-semibold text-zinc-100">
+                            <h3 className="text-[15px] font-semibold text-zinc-100">
                               {flaw.title}
                             </h3>
                             {flaw.psychology_principle && (
                               <Badge
                                 variant="secondary"
-                                className="text-[13px] font-medium bg-zinc-900 text-zinc-300 border border-zinc-800"
+                                className="text-[14px] font-medium bg-zinc-900 text-zinc-300 border border-zinc-800"
                               >
                                 {flaw.psychology_principle}
                               </Badge>
                             )}
                           </div>
-                          <p className="text-[13px] text-zinc-400 leading-relaxed pl-8">
+                          <p className="text-[14px] font-normal text-zinc-400 leading-relaxed pl-8">
                             {flaw.why_it_hurts_conversion}
                           </p>
-                          <p className="text-[13px] text-emerald-400 leading-relaxed pl-8">
+                          <p className="text-[14px] font-medium text-emerald-400 leading-relaxed pl-8">
                             Fix: {flaw.fix_summary}
                           </p>
                         </div>
@@ -503,11 +503,11 @@ export const TeardownStudio: React.FC<{ initialTeardown?: TeardownResult | null 
 
                 <Card className="bg-zinc-900/50 border-zinc-800">
                   <CardHeader className="pb-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <CardTitle className="text-[15px] font-semibold text-zinc-100">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <CardTitle className="text-[17px] font-semibold text-zinc-100">
                         After — AI Conversion Redesign
                       </CardTitle>
-                      <Badge className="text-[13px] bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                      <Badge className="text-[14px] font-medium bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
                         Brand Matched Hero
                       </Badge>
                     </div>
@@ -530,10 +530,10 @@ export const TeardownStudio: React.FC<{ initialTeardown?: TeardownResult | null 
               <div className="w-11 h-11 rounded-xl bg-zinc-900 border border-zinc-800 mx-auto flex items-center justify-center">
                 <Layers className="w-5 h-5 text-zinc-400" />
               </div>
-              <h2 className="text-base font-semibold text-zinc-200">
+              <h2 className="text-lg font-semibold text-zinc-200">
                 No Teardown Loaded Yet
               </h2>
-              <p className="text-[14px] text-zinc-400 max-w-lg mx-auto leading-relaxed">
+              <p className="text-[15px] font-normal text-zinc-400 max-w-lg mx-auto leading-relaxed">
                 Paste any startup URL above to trigger the n8n Firecrawl + UX Audit pipeline, or
                 click &ldquo;Load Saved Linear Sample&rdquo; to inspect the live comparison studio.
               </p>

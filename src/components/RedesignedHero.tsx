@@ -53,14 +53,14 @@ export const RedesignedHero: React.FC<RedesignedHeroProps> = ({
               className="w-3 h-3 rounded-full inline-block"
               style={{ backgroundColor: primary }}
             />
-            <span className="text-[15px] font-semibold">{companyName}</span>
+            <span className="text-[16px] font-semibold">{companyName}</span>
           </div>
           {targetUrl && (
             <a
               href={targetUrl}
               target="_blank"
               rel="noreferrer"
-              className="text-[13px] font-medium px-3 py-2 rounded-lg border min-h-[44px] inline-flex items-center"
+              className="text-[14px] font-medium px-4 py-2 rounded-lg border min-h-[44px] inline-flex items-center"
               style={{ borderColor: borderCol, color: subheadingColor }}
             >
               Original Site
@@ -72,22 +72,22 @@ export const RedesignedHero: React.FC<RedesignedHeroProps> = ({
       <div className={standalone ? "max-w-5xl w-full mx-auto my-auto space-y-8" : "space-y-6"}>
         <div className="space-y-4">
           <div
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[13px] font-medium border"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[14px] font-medium border"
             style={{
               backgroundColor: `${primary}18`,
               borderColor: `${primary}40`,
               color: primary,
             }}
           >
-            <Sparkles className="w-3.5 h-3.5" />
+            <Sparkles className="w-4 h-4" />
             <span>{hero.badge_text}</span>
           </div>
 
           <h1
             className={
               standalone
-                ? "text-4xl md:text-6xl font-semibold leading-[1.1] max-w-3xl"
-                : "text-2xl md:text-3xl font-semibold leading-[1.18]"
+                ? "text-4xl md:text-6xl font-bold leading-[1.08] max-w-3xl"
+                : "text-3xl md:text-[32px] font-bold leading-[1.15]"
             }
             style={{ color: headingColor }}
           >
@@ -97,8 +97,8 @@ export const RedesignedHero: React.FC<RedesignedHeroProps> = ({
           <p
             className={
               standalone
-                ? "text-lg md:text-xl leading-relaxed max-w-2xl"
-                : "text-[15px] leading-relaxed"
+                ? "text-lg md:text-xl font-normal leading-relaxed max-w-2xl"
+                : "text-[16px] font-normal leading-relaxed"
             }
             style={{ color: subheadingColor }}
           >
@@ -109,7 +109,7 @@ export const RedesignedHero: React.FC<RedesignedHeroProps> = ({
         <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"
-            className="min-h-[44px] px-5 py-2.5 rounded-lg text-[14px] font-semibold inline-flex items-center gap-2 transition-opacity hover:opacity-90 cursor-pointer"
+            className="min-h-[44px] px-5 py-2.5 rounded-lg text-[15px] font-semibold inline-flex items-center gap-2 transition-opacity hover:opacity-90 cursor-pointer"
             style={{ backgroundColor: primary, color: "#ffffff" }}
           >
             <span>{hero.primary_cta}</span>
@@ -118,7 +118,7 @@ export const RedesignedHero: React.FC<RedesignedHeroProps> = ({
 
           <button
             type="button"
-            className="min-h-[44px] px-5 py-2.5 rounded-lg text-[14px] font-medium border inline-flex items-center gap-2 transition-opacity hover:opacity-90 cursor-pointer"
+            className="min-h-[44px] px-5 py-2.5 rounded-lg text-[15px] font-medium border inline-flex items-center gap-2 transition-opacity hover:opacity-90 cursor-pointer"
             style={{
               backgroundColor: secondaryBtnBg,
               borderColor: borderCol,
@@ -131,7 +131,7 @@ export const RedesignedHero: React.FC<RedesignedHeroProps> = ({
         </div>
 
         <div
-          className="flex items-center gap-2 text-[13px] pt-1"
+          className="flex items-center gap-2 text-[14px] font-normal pt-1"
           style={{ color: subheadingColor }}
         >
           <CheckCircle2 className="w-4 h-4 shrink-0" style={{ color: primary }} />
@@ -147,7 +147,7 @@ export const RedesignedHero: React.FC<RedesignedHeroProps> = ({
 
       {standalone && (
         <footer
-          className="max-w-5xl w-full mx-auto pt-8 mt-8 border-t flex flex-wrap items-center justify-between gap-4 text-[13px]"
+          className="max-w-5xl w-full mx-auto pt-8 mt-8 border-t flex flex-wrap items-center justify-between gap-4 text-[14px] font-normal"
           style={{ borderColor: borderCol, color: subheadingColor }}
         >
           <span>Interactive Hero Concept for {companyName}</span>
