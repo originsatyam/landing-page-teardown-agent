@@ -1,0 +1,65 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { RedesignedHero } from "@/components/RedesignedHero";
+import type { TeardownResult } from "@/lib/types";
+
+const { slug } = Astro.params;
+const cleanSlug = (slug || "").trim().toLowerCase();
+
+let teardown: TeardownResult | null = null;
+let errorMessage = "";
+
+const previewBaseUrl =
+  import.meta.env.N8N_PREVIEW_WEBHOOK_URL || process.env.N8N_PREVIEW_WEBHOOK_URL;
+
+if (!cleanSlug || !/^[a-z0-9-]+$/.test(cleanSlug)) {
+  errorMessage = "Invalid preview link slug.";
+} else if (!previewBaseUrl) {
+  errorMessage = "N8N_PREVIEW_WEBHOOK_URL is not configured on this server.";
+} else {
+  try {
+    const res = await fetch(`${previewBaseUrl}?slug=${encodeURIComponent(cleanSlug)}`);
+    if (res.ok) {
+      teardown = (await res.json()) as TeardownResult;
+    } else {
+      const errData = await res.json().catch(() => ({}));
+      errorMessage = errData?.message || `Preview not found for "${cleanSlug}".`;
+    }
+  } catch {
+    errorMessage = "Could not reach the teardown preview service.";
+  }
+}
+---
+
+<BaseLayout
+  title={teardown ? `${teardown.company_name} — Live Hero Redesign` : "Preview Not Found"}
+  description={
+    teardown
+      ? teardown.redesigned_hero.subheadline
+      : "Standalone interactive landing page hero redesign preview."
+  }
+>
+  {teardown ? (
+    <RedesignedHero
+      client:load
+      standalone={true}
+      companyName={teardown.company_name}
+      targetUrl={teardown.target_url}
+      brandTokens={teardown.brand_tokens}
+      hero={teardown.redesigned_hero}
+    />
+  ) : (
+    <main class="min-h-screen flex items-center justify-center px-6">
+      <div class="max-w-md w-full rounded-xl border border-zinc-800 bg-zinc-950 p-8 text-center space-y-4">
+        <h1 class="text-xl font-semibold text-zinc-100">Preview Unavailable</h1>
+        <p class="text-[14px] text-zinc-400 leading-relaxed">{errorMessage}</p>
+        <a
+          href="/"
+          class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-lg bg-zinc-100 text-zinc-950 text-[14px] font-medium hover:opacity-90"
+        >
+          Back to Teardown Studio
+        </a>
+      </div>
+    </main>
+  )}
+</BaseLayout>

@@ -1,0 +1,197 @@
+import React, { useState } from "react";
+import { Activity, ArrowRight, Check, Play, Sliders, Terminal, Zap } from "lucide-react";
+import type { BrandTokens } from "@/lib/types";
+import { isLightHex, sanitizeHex } from "@/lib/types";
+
+interface InteractivePreviewWidgetProps {
+  widgetType: string;
+  companyName: string;
+  tokens: BrandTokens;
+}
+
+export const InteractivePreviewWidget: React.FC<InteractivePreviewWidgetProps> = ({
+  widgetType,
+  companyName,
+  tokens,
+}) => {
+  const primary = sanitizeHex(tokens.primary_hex, "#5E6AD2");
+  const secondary = sanitizeHex(tokens.secondary_hex, "#26B5CE");
+  const bg = sanitizeHex(tokens.background_hex, "#09090B");
+  const isLight = isLightHex(bg);
+
+  const surfaceBg = isLight ? "rgba(9, 9, 11, 0.04)" : "rgba(255, 255, 255, 0.04)";
+  const borderCol = isLight ? "rgba(9, 9, 11, 0.12)" : "rgba(255, 255, 255, 0.12)";
+  const mutedText = isLight ? "#52525b" : "#a1a1aa";
+  const bodyText = isLight ? "#18181b" : "#f4f4f5";
+
+  const [teamSize, setTeamSize] = useState(12);
+  const [activeStep, setActiveStep] = useState(0);
+  const [sandboxRan, setSandboxRan] = useState(false);
+
+  if (widgetType === "roi_calculator") {
+    const hoursSaved = teamSize * 6;
+    const weeklyValue = hoursSaved * 45;
+    return (
+      <div
+        className="rounded-xl p-5 border transition-colors"
+        style={{ backgroundColor: surfaceBg, borderColor: borderCol, color: bodyText }}
+      >
+        <div className="flex items-center justify-between gap-2 mb-4">
+          <div className="flex items-center gap-2">
+            <Sliders className="w-4 h-4" style={{ color: primary }} />
+            <span className="text-[13px] font-semibold">
+              {companyName} Impact Estimator
+            </span>
+          </div>
+          <span
+            className="text-[13px] font-medium px-2.5 py-1 rounded-md"
+            style={{ backgroundColor: `${primary}20`, color: primary }}
+          >
+            Interactive Preview
+          </span>
+        </div>
+
+        <div className="space-y-4">
+          <div>
+            <div className="flex items-center justify-between text-[13px] mb-2">
+              <span style={{ color: mutedText }}>Active team seats</span>
+              <span className="font-semibold">{teamSize} seats</span>
+            </div>
+            <input
+              type="range"
+              min={3}
+              max={50}
+              value={teamSize}
+              onChange={(e) => setTeamSize(Number(e.target.value))}
+              className="w-full h-2 rounded-lg cursor-pointer accent-current"
+              style={{ color: primary }}
+              aria-label="Active team seats"
+            />
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 pt-1">
+            <div
+              className="rounded-lg p-3.5 border"
+              style={{ borderColor: borderCol }}
+            >
+              <div className="text-[13px]" style={{ color: mutedText }}>
+                Hours saved / week
+              </div>
+              <div className="text-xl font-semibold mt-1">{hoursSaved} hrs</div>
+            </div>
+            <div
+              className="rounded-lg p-3.5 border"
+              style={{ borderColor: borderCol }}
+            >
+              <div className="text-[13px]" style={{ color: mutedText }}>
+                Est. weekly lift
+              </div>
+              <div className="text-xl font-semibold mt-1" style={{ color: primary }}>
+                ${weeklyValue.toLocaleString()}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (widgetType === "api_playground" || widgetType === "sandbox_simulator") {
+    return (
+      <div
+        className="rounded-xl p-5 border"
+        style={{ backgroundColor: surfaceBg, borderColor: borderCol, color: bodyText }}
+      >
+        <div className="flex items-center justify-between gap-2 mb-3">
+          <div className="flex items-center gap-2">
+            <Terminal className="w-4 h-4" style={{ color: primary }} />
+            <span className="text-[13px] font-semibold">
+              {companyName} Live Sandbox
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setSandboxRan(true)}
+            className="min-h-[44px] px-3.5 rounded-lg text-[13px] font-medium inline-flex items-center gap-1.5 transition-opacity hover:opacity-90 cursor-pointer"
+            style={{ backgroundColor: primary, color: "#ffffff" }}
+          >
+            {sandboxRan ? <Check className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+            {sandboxRan ? "Executed (118ms)" : "Run Sample"}
+          </button>
+        </div>
+
+        <div
+          className="rounded-lg p-3.5 text-[13px] font-mono border space-y-1.5 overflow-x-auto"
+          style={{
+            borderColor: borderCol,
+            backgroundColor: isLight ? "rgba(9,9,11,0.03)" : "rgba(0,0,0,0.35)",
+          }}
+        >
+          <div style={{ color: mutedText }}>
+            POST /v1/{companyName.toLowerCase().replace(/[^a-z0-9]/g, "") || "app"}/simulate
+          </div>
+          <div>
+            {sandboxRan
+              ? `{ "status": "ready", "latency_ms": 118, "accent": "${secondary}" }`
+              : `{ "mode": "instant_preview", "auth_required": false }`}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const steps = [
+    { label: "1. Input", detail: "Paste project context" },
+    { label: "2. Analyze", detail: "Instant validation" },
+    { label: "3. Ship", detail: "Production ready" },
+  ];
+
+  return (
+    <div
+      className="rounded-xl p-5 border"
+      style={{ backgroundColor: surfaceBg, borderColor: borderCol, color: bodyText }}
+    >
+      <div className="flex items-center justify-between gap-2 mb-4">
+        <div className="flex items-center gap-2">
+          {widgetType === "live_metrics" ? (
+            <Activity className="w-4 h-4" style={{ color: primary }} />
+          ) : (
+            <Zap className="w-4 h-4" style={{ color: primary }} />
+          )}
+          <span className="text-[13px] font-semibold">
+            {companyName} Interactive Workflow
+          </span>
+        </div>
+        <span className="text-[13px]" style={{ color: mutedText }}>
+          Step {activeStep + 1} of 3
+        </span>
+      </div>
+
+      <div className="grid grid-cols-3 gap-2.5">
+        {steps.map((step, idx) => {
+          const active = idx === activeStep;
+          return (
+            <button
+              key={step.label}
+              type="button"
+              onClick={() => setActiveStep(idx)}
+              className="min-h-[44px] rounded-lg p-3 text-left border transition-all cursor-pointer"
+              style={{
+                borderColor: active ? primary : borderCol,
+                backgroundColor: active ? `${primary}18` : "transparent",
+              }}
+            >
+              <div className="text-[13px] font-semibold flex items-center justify-between">
+                <span>{step.label}</span>
+                {active && <ArrowRight className="w-3.5 h-3.5" style={{ color: primary }} />}
+              </div>
+              <div className="text-[13px] mt-1" style={{ color: mutedText }}>
+                {step.detail}
+              </div>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+};

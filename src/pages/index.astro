@@ -1,0 +1,24 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { TeardownStudio } from "@/components/TeardownStudio";
+import type { TeardownResult } from "@/lib/types";
+
+let initialTeardown: TeardownResult | null = null;
+const previewBaseUrl =
+  import.meta.env.N8N_PREVIEW_WEBHOOK_URL || process.env.N8N_PREVIEW_WEBHOOK_URL;
+
+if (previewBaseUrl) {
+  try {
+    const res = await fetch(`${previewBaseUrl}?slug=linear-3wizl`);
+    if (res.ok) {
+      initialTeardown = (await res.json()) as TeardownResult;
+    }
+  } catch {
+    initialTeardown = null;
+  }
+}
+---
+
+<BaseLayout title="Landing Page Teardown Studio — n8n + Firecrawl + Astro">
+  <TeardownStudio client:load initialTeardown={initialTeardown} />
+</BaseLayout>
