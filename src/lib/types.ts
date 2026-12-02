@@ -30,6 +30,18 @@ export interface RedesignedHero {
   interactive_preview_widget_type: WidgetType | string;
 }
 
+export interface RedesignedPage {
+  nav_links: string[];
+  problem_vs_solution: Array<{ problem: string; solution: string }>;
+  how_it_works: Array<{ step_title: string; step_detail: string }>;
+  trust_highlights: Array<{ metric_or_claim: string; context: string }>;
+  closing_cta: {
+    headline: string;
+    subheadline: string;
+    button_text: string;
+  };
+}
+
 export interface TeardownResult {
   slug: string;
   target_url: string;
@@ -38,6 +50,7 @@ export interface TeardownResult {
   flaws: TeardownFlaw[];
   brand_tokens: BrandTokens;
   redesigned_hero: RedesignedHero;
+  redesigned_page?: RedesignedPage | null;
 }
 
 export function isLightHex(hex: string): boolean {

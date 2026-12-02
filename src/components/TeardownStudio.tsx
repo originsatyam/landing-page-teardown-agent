@@ -518,6 +518,7 @@ export const TeardownStudio: React.FC<{ initialTeardown?: TeardownResult | null 
                       targetUrl={teardown.target_url}
                       brandTokens={teardown.brand_tokens}
                       hero={teardown.redesigned_hero}
+                      page={teardown.redesigned_page ?? null}
                     />
                   </CardContent>
                 </Card>
