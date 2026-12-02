@@ -117,7 +117,7 @@ export const TeardownStudio: React.FC<{ initialTeardown?: TeardownResult | null 
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch("/api/preview/linear-57z6k");
+      const res = await fetch("/api/preview/latest");
       const data = await res.json();
       if (!res.ok) {
         setError(data?.message || "Could not load sample teardown.");
@@ -212,7 +212,7 @@ export const TeardownStudio: React.FC<{ initialTeardown?: TeardownResult | null 
             className="min-h-[44px] px-4 text-[14px] font-medium border-zinc-800 bg-zinc-900 hover:bg-zinc-800 text-zinc-100 cursor-pointer"
           >
             <Sparkles className="w-4 h-4 mr-2" />
-            Load Saved Linear Sample
+            Load Latest Teardown
           </Button>
         </header>
 
@@ -536,7 +536,7 @@ export const TeardownStudio: React.FC<{ initialTeardown?: TeardownResult | null 
               </h2>
               <p className="text-[15px] font-normal text-zinc-400 max-w-lg mx-auto leading-relaxed">
                 Paste any startup URL above to trigger the n8n Firecrawl + UX Audit pipeline, or
-                click &ldquo;Load Saved Linear Sample&rdquo; to inspect the live comparison studio.
+                click &ldquo;Load Latest Teardown&rdquo; to inspect the live comparison studio.
               </p>
             </CardContent>
           </Card>

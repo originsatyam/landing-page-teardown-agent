@@ -9,7 +9,7 @@ const previewBaseUrl =
 
 if (previewBaseUrl) {
   try {
-    const res = await fetch(`${previewBaseUrl}?slug=linear-57z6k`);
+    const res = await fetch(`${previewBaseUrl}?slug=latest`);
     if (res.ok) {
       initialTeardown = (await res.json()) as TeardownResult;
     }
