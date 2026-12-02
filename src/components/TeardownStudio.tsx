@@ -220,16 +220,16 @@ export const TeardownStudio: React.FC<{ initialTeardown?: TeardownResult | null 
           <CardContent className="p-5 sm:p-6">
             <Tabs defaultValue="url" className="w-full">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-                <TabsList className="bg-zinc-950 border border-zinc-800 h-auto p-1">
+                <TabsList className="bg-zinc-950 border border-zinc-800 h-auto p-1 rounded-lg gap-1">
                   <TabsTrigger
                     value="url"
-                    className="min-h-[40px] px-4 text-[14px] font-medium cursor-pointer"
+                    className="min-h-[44px] px-4 text-[14px] font-medium rounded-md border-0 text-zinc-400 hover:text-zinc-100 data-[state=active]:bg-zinc-800 data-[state=active]:text-zinc-50 dark:data-[state=active]:bg-zinc-800 dark:data-[state=active]:border-transparent shadow-none cursor-pointer"
                   >
                     Generate from URL
                   </TabsTrigger>
                   <TabsTrigger
                     value="json"
-                    className="min-h-[40px] px-4 text-[14px] font-medium cursor-pointer"
+                    className="min-h-[44px] px-4 text-[14px] font-medium rounded-md border-0 text-zinc-400 hover:text-zinc-100 data-[state=active]:bg-zinc-800 data-[state=active]:text-zinc-50 dark:data-[state=active]:bg-zinc-800 dark:data-[state=active]:border-transparent shadow-none cursor-pointer"
                   >
                     Paste n8n JSON
                   </TabsTrigger>

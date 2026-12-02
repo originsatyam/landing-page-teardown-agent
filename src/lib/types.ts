@@ -30,15 +30,49 @@ export interface RedesignedHero {
   interactive_preview_widget_type: WidgetType | string;
 }
 
+export interface InteractiveWidgetScenario {
+  name: string;
+  sample_input: string;
+  output_title: string;
+  output_metrics: Array<{ label: string; value: string }>;
+  output_summary: string;
+}
+
+export interface InteractiveWidgetData {
+  title: string;
+  input_label: string;
+  input_placeholder: string;
+  cta_label: string;
+  scenarios: InteractiveWidgetScenario[];
+}
+
 export interface RedesignedPage {
   nav_links: string[];
+  interactive_widget_data?: InteractiveWidgetData | null;
   problem_vs_solution: Array<{ problem: string; solution: string }>;
-  how_it_works: Array<{ step_title: string; step_detail: string }>;
+  capabilities_bento?: Array<{
+    tag: string;
+    title: string;
+    description: string;
+    outcome: string;
+  }>;
+  how_it_works: Array<{
+    step_title: string;
+    step_detail: string;
+    step_output?: string;
+  }>;
+  use_cases?: Array<{
+    role: string;
+    pain: string;
+    outcome: string;
+  }>;
   trust_highlights: Array<{ metric_or_claim: string; context: string }>;
+  faq?: Array<{ question: string; answer: string }>;
   closing_cta: {
     headline: string;
     subheadline: string;
     button_text: string;
+    secondary_text?: string;
   };
 }
 

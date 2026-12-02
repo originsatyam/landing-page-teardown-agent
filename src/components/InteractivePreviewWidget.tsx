@@ -1,25 +1,28 @@
 import React, { useState } from "react";
 import { Activity, ArrowRight, Check, Play, Sliders, Terminal, Zap } from "lucide-react";
-import type { BrandTokens } from "@/lib/types";
+import type { BrandTokens, InteractiveWidgetData } from "@/lib/types";
 import { isLightHex, sanitizeHex } from "@/lib/types";
 
 interface InteractivePreviewWidgetProps {
   widgetType: string;
   companyName: string;
   tokens: BrandTokens;
+  widgetData?: InteractiveWidgetData | null;
 }
 
 export const InteractivePreviewWidget: React.FC<InteractivePreviewWidgetProps> = ({
   widgetType,
   companyName,
   tokens,
+  widgetData = null,
 }) => {
   const primary = sanitizeHex(tokens.primary_hex, "#5E6AD2");
   const secondary = sanitizeHex(tokens.secondary_hex, "#26B5CE");
   const bg = sanitizeHex(tokens.background_hex, "#09090B");
   const isLight = isLightHex(bg);
 
-  const surfaceBg = isLight ? "rgba(9, 9, 11, 0.04)" : "rgba(255, 255, 255, 0.04)";
+  const surfaceBg = isLight ? "rgba(9, 9, 11, 0.035)" : "rgba(255, 255, 255, 0.04)";
+  const cardBg = isLight ? "#ffffff" : "rgba(9, 9, 11, 0.65)";
   const borderCol = isLight ? "rgba(9, 9, 11, 0.12)" : "rgba(255, 255, 255, 0.12)";
   const mutedText = isLight ? "#52525b" : "#a1a1aa";
   const bodyText = isLight ? "#18181b" : "#f4f4f5";
@@ -27,6 +30,135 @@ export const InteractivePreviewWidget: React.FC<InteractivePreviewWidgetProps> =
   const [teamSize, setTeamSize] = useState(12);
   const [activeStep, setActiveStep] = useState(0);
   const [sandboxRan, setSandboxRan] = useState(false);
+
+  const scenarios = widgetData?.scenarios ?? [];
+  const [scenarioIndex, setScenarioIndex] = useState(0);
+  const activeScenario = scenarios[scenarioIndex] ?? scenarios[0];
+  const [customInput, setCustomInput] = useState(activeScenario?.sample_input ?? "");
+  const [hasSimulated, setHasSimulated] = useState(true);
+
+  if (widgetData && scenarios.length > 0 && activeScenario) {
+    return (
+      <div
+        className="rounded-2xl p-6 border shadow-sm transition-colors"
+        style={{ backgroundColor: cardBg, borderColor: borderCol, color: bodyText }}
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div className="flex items-center gap-2.5">
+            <span
+              className="w-2.5 h-2.5 rounded-full inline-block"
+              style={{ backgroundColor: primary }}
+            />
+            <span className="text-[15px] font-semibold">{widgetData.title}</span>
+          </div>
+          <span
+            className="text-[14px] font-medium px-3 py-1 rounded-md"
+            style={{ backgroundColor: `${primary}18`, color: primary }}
+          >
+            Live Sandbox
+          </span>
+        </div>
+
+        <div
+          className="flex flex-wrap gap-1.5 p-1 rounded-xl border mb-4"
+          style={{ backgroundColor: surfaceBg, borderColor: borderCol }}
+        >
+          {scenarios.slice(0, 3).map((scenario, idx) => {
+            const active = idx === scenarioIndex;
+            return (
+              <button
+                key={scenario.name}
+                type="button"
+                onClick={() => {
+                  setScenarioIndex(idx);
+                  setCustomInput(scenario.sample_input);
+                  setHasSimulated(true);
+                }}
+                className="flex-1 min-h-[44px] px-3 py-2 rounded-lg text-[14px] font-medium transition-colors cursor-pointer"
+                style={{
+                  backgroundColor: active ? primary : "transparent",
+                  color: active ? "#ffffff" : mutedText,
+                }}
+              >
+                {scenario.name}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="space-y-4">
+          <div>
+            <label
+              className="block text-[14px] font-medium mb-2"
+              style={{ color: mutedText }}
+            >
+              {widgetData.input_label}
+            </label>
+            <div className="flex flex-col sm:flex-row gap-2.5">
+              <input
+                type="text"
+                value={customInput}
+                onChange={(e) => setCustomInput(e.target.value)}
+                placeholder={widgetData.input_placeholder}
+                className="flex-1 min-h-[44px] px-3.5 rounded-lg border text-[14px] font-normal focus:outline-none"
+                style={{
+                  backgroundColor: surfaceBg,
+                  borderColor: borderCol,
+                  color: bodyText,
+                }}
+              />
+              <button
+                type="button"
+                onClick={() => setHasSimulated(true)}
+                className="min-h-[44px] px-5 rounded-lg text-[14px] font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-opacity hover:opacity-90"
+                style={{ backgroundColor: primary, color: "#ffffff" }}
+              >
+                <Play className="w-4 h-4" />
+                {widgetData.cta_label || "Run"}
+              </button>
+            </div>
+          </div>
+
+          {hasSimulated && (
+            <div
+              className="rounded-xl p-4 border space-y-3"
+              style={{ backgroundColor: surfaceBg, borderColor: borderCol }}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[14px] font-semibold">{activeScenario.output_title}</span>
+                <span
+                  className="text-[14px] font-medium inline-flex items-center gap-1.5"
+                  style={{ color: secondary }}
+                >
+                  <Check className="w-4 h-4" />
+                  Verified Output
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {(activeScenario.output_metrics ?? []).slice(0, 2).map((m) => (
+                  <div
+                    key={m.label}
+                    className="rounded-lg p-3 border"
+                    style={{ backgroundColor: cardBg, borderColor: borderCol }}
+                  >
+                    <div className="text-[14px] font-normal" style={{ color: mutedText }}>
+                      {m.label}
+                    </div>
+                    <div className="text-[18px] font-bold mt-0.5">{m.value}</div>
+                  </div>
+                ))}
+              </div>
+
+              <p className="text-[14px] font-normal leading-relaxed" style={{ color: mutedText }}>
+                {activeScenario.output_summary}
+              </p>
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
 
   if (widgetType === "roi_calculator") {
     const hoursSaved = teamSize * 6;
