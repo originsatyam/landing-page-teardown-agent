@@ -225,11 +225,17 @@ export const RedesignedHero: React.FC<RedesignedHeroProps> = ({
           className={
             standalone
               ? "max-w-6xl w-full mx-auto px-6 md:px-10 pt-14 pb-16 md:pt-20 md:pb-20"
-              : ""
+              : "w-full min-w-0"
           }
         >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-6 space-y-6">
+          <div
+            className={
+              standalone
+                ? "grid grid-cols-1 lg:grid-cols-12 gap-10 items-center"
+                : "flex flex-col gap-6 min-w-0"
+            }
+          >
+            <div className={standalone ? "lg:col-span-6 space-y-6" : "space-y-4 min-w-0"}>
               <div
                 className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[14px] font-medium border"
                 style={{
@@ -296,7 +302,7 @@ export const RedesignedHero: React.FC<RedesignedHeroProps> = ({
               </div>
             </div>
 
-            <div className="lg:col-span-6">
+            <div className={standalone ? "lg:col-span-6" : "w-full min-w-0"}>
               <InteractivePreviewWidget
                 widgetType={hero.interactive_preview_widget_type}
                 companyName={companyName}
@@ -679,7 +685,7 @@ export const RedesignedHero: React.FC<RedesignedHeroProps> = ({
                 {page.faq?.length ? `${page.faq.length} FAQs` : "Closing CTA"}
               </span>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 gap-3">
               {(page.how_it_works ?? []).slice(0, 3).map((step, idx) => (
                 <div
                   key={step.step_title}

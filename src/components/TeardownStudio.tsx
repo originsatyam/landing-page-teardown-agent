@@ -507,9 +507,22 @@ export const TeardownStudio: React.FC<{ initialTeardown?: TeardownResult | null 
                       <CardTitle className="text-[17px] font-semibold text-zinc-100">
                         After — AI Conversion Redesign
                       </CardTitle>
-                      <Badge className="text-[14px] font-medium bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-                        Brand Matched Hero
-                      </Badge>
+                      <div className="flex items-center gap-2">
+                        <Badge className="text-[14px] font-medium bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                          Full-Page Redesign
+                        </Badge>
+                        {teardown.slug && (
+                          <a
+                            href={`/preview/${teardown.slug}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 text-[14px] font-medium text-zinc-300 hover:text-white underline underline-offset-4"
+                          >
+                            Full View
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </a>
+                        )}
+                      </div>
                     </div>
                   </CardHeader>
                   <CardContent>
